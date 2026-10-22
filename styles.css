@@ -1,0 +1,151 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #263247;
+}
+
+.site-header {
+    padding: 28px 20px;
+    text-align: center;
+    color: white;
+    background: #263b63;
+}
+
+.site-header h1 {
+    margin: 0 0 8px;
+}
+
+.site-header p {
+    margin: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.dashboard,
+.taken-section {
+    padding: 24px;
+    margin-bottom: 24px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0000000d;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.card {
+    padding: 18px;
+    text-align: center;
+    background: #edf2fb;
+    border-radius: 10px;
+}
+
+.card h3 {
+    margin-top: 0;
+    font-size: 16px;
+}
+
+.card p {
+    margin-bottom: 0;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.taak-form {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+input,
+button {
+    padding: 11px;
+    font: inherit;
+    border-radius: 6px;
+}
+
+input {
+    border: 1px solid #cbd2df;
+}
+
+button {
+    border: none;
+    background: #315da8;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.88;
+}
+
+.taak {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 12px;
+    padding: 16px;
+    background: #f4f6fa;
+    border-radius: 8px;
+}
+
+.taak-info h3 {
+    margin: 0 0 8px;
+}
+
+.taak-info p {
+    margin: 5px 0;
+}
+
+.afgerond {
+    text-decoration: line-through;
+    color: #64748b;
+}
+
+.taak-acties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.delete-button {
+    background: #b93838;
+}
+
+.error {
+    color: #b42318;
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+    color: #64748b;
+}
+
+@media (max-width: 650px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .taak {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .taak-acties {
+        flex-direction: column;
+    }
+}

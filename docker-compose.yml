@@ -1,0 +1,38 @@
+services:
+
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: teamproject-php
+    ports:
+      - "8082:80"
+    volumes:
+      - ./:/var/www/html
+
+  database:
+    image: mariadb:11
+    container_name: teamproject-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: organisatie_app
+      MYSQL_USER: teamproject
+      MYSQL_PASSWORD: teamproject
+    ports:
+      - "3308:3306"
+    volumes:
+      - database_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: teamproject-phpmyadmin
+    ports:
+      - "8083:80"
+    environment:
+      PMA_HOST: database
+      PMA_PORT: 3306
+    depends_on:
+      - database
+
+volumes:
+  database_data:
